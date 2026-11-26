@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(solutions CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+set(STANFORD_SRCS ""
+)
+foreach(name error simpio strlib random filelib tokenscanner lexicon direction gmath gtypes point hashcode)
+    if(EXISTS "${CMAKE_SOURCE_DIR}/StanfordCPPLib/src/${name}.cpp")
+        list(APPEND STANFORD_SRCS "StanfordCPPLib/src/${name}.cpp")
+    endif()
+endforeach()
+add_library(StanfordLib STATIC ${STANFORD_SRCS})
+target_include_directories(StanfordLib PUBLIC StanfordCPPLib/include)
+
+file(GLOB_RECURSE EXERCISE_FILES CONFIGURE_DEPENDS "chapter*/*.cpp")
+foreach(FILE_PATH ${EXERCISE_FILES})
+    get_filename_component(FILE_NAME ${FILE_PATH} NAME_WE)
+    get_filename_component(DIR_PATH ${FILE_PATH} DIRECTORY)
+    get_filename_component(DIR_NAME ${DIR_PATH} NAME)
+    add_executable(${DIR_NAME}_${FILE_NAME} ${FILE_PATH})
+    target_link_libraries(${DIR_NAME}_${FILE_NAME} PRIVATE StanfordLib)
+endforeach()
