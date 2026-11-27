@@ -70,3 +70,7 @@ Testing/
 build/
 .idea/
 .vscode/
+
+StanfordCPPLib-Qt/
+StanfordCPPLib/
+cmake-build-debug/
