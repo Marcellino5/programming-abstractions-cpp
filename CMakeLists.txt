@@ -45,7 +45,9 @@ foreach (src ${EXERCISES})
     string(REPLACE "/" "_" dir "${dir}")
     get_filename_component(base "${src}" NAME_WE)
     set(target "${dir}_${base}")
-    add_executable(${target} "${src}")
+    add_executable(${target} "${src}"
+            chapter3/endswith.h)
+
     target_compile_definitions(${target} PRIVATE main=qMain qMain=studentMain)
     target_link_libraries(${target} PRIVATE StanfordLib)
 endforeach ()
